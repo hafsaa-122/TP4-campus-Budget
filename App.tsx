@@ -9,7 +9,7 @@ import {
   View,
 } from 'react-native';
 
-// ETAPE 2 : Modèle de données
+
 
 type Categorie = 'Cours' | 'Transport' | 'Vie';
 
@@ -30,14 +30,14 @@ const depensesInitiales: Depense[] = [
 
 export default function App() {
 
-  // ETAPE 3 : Etats
+  
 
   const [depenses, setDepenses] = useState<Depense[]>(depensesInitiales);
   const [libelle, setLibelle] = useState('');
   const [montant, setMontant] = useState('');
   const [categorie, setCategorie] = useState<Categorie>('Cours');
 
-  // ETAPE 4 : Validation
+  
 
   const [erreur, setErreur] = useState('');
   const [prochainId, setProchainId] = useState(5);
@@ -65,7 +65,7 @@ export default function App() {
     return true;
   };
 
-  // Ajouter une dépense
+  
 
   const ajouterDepense = () => {
     if (!validerFormulaire()) return;
@@ -87,7 +87,7 @@ export default function App() {
     setErreur('');
   };
 
-  // ETAPE 5 : Statistiques
+ 
 
   const budget = 200;
 
@@ -106,7 +106,7 @@ export default function App() {
 
   const restant = budget - total;
 
-  // ETAPE 8 : Modification
+  
 
   const [idModification, setIdModification] = useState<number | null>(null);
   const [modeModification, setModeModification] = useState(false);
@@ -149,7 +149,7 @@ export default function App() {
     annulerModification();
   };
 
-  // ETAPE 6 : Validation d'une dépense
+  
 
   const changerEtat = (id: number) => {
     const nouvelleListe = depenses.map((depense) => {
@@ -166,7 +166,7 @@ export default function App() {
     setDepenses(nouvelleListe);
   };
 
-  // ETAPE 7 : Suppression
+  
 
   const supprimerDepense = (id: number) => {
     const nouvelleListe = depenses.filter(
@@ -180,7 +180,7 @@ export default function App() {
     }
   };
 
-  // ETAPE 9 : Filtrage
+  
 
   const [filtre, setFiltre] = useState<'Toutes' | 'En attente'>('Toutes');
 
@@ -192,7 +192,7 @@ export default function App() {
     return true;
   });
 
-  // AFFICHAGE
+  
 
   return (
     <ScrollView style={styles.container}>
@@ -202,7 +202,7 @@ export default function App() {
         Suivi des dépenses étudiantes
       </Text>
 
-      {/* Formulaire */}
+      
 
       <View style={styles.section}>
         <Text style={styles.titreSection}>
@@ -273,7 +273,7 @@ export default function App() {
         )}
       </View>
 
-      {/* ETAPE 5 : Statistiques */}
+      
 
       <View style={styles.section}>
         <Text style={styles.titreSection}>Statistiques</Text>
@@ -290,7 +290,7 @@ export default function App() {
         </Text>
       </View>
 
-      {/* ETAPE 9 : Filtrage */}
+      
 
       <View style={styles.section}>
         <Text style={styles.titreSection}>Liste des dépenses</Text>
